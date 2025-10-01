@@ -13,5 +13,5 @@ services:
       - ./logs:/home/ejabberd/logs
     restart: unless-stopped
 networks:
-  - proxy:
+  proxy:
     external: true
