@@ -1,0 +1,17 @@
+loglevel: 4
+hosts:
+  - "localhost"
+acl:
+  admin:
+    user:
+      - "admin@grimod.fr"
+access_rules:
+  local:
+    allow: all
+listen:
+  - port: 5222
+    module: ejabberd_c2s
+  - port: 5280                       # optional
+    module: ejabberd_http            # optional
+    request_handlers:                # optional
+      "/admin": ejabberd_web_admin   # optional
