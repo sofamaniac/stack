@@ -1,16 +1,16 @@
-ejabberd:
-  image: rroemhild/ejabberd
-  expose:
-    - 5222
-    - 5269
-    - 5280
-  environment:
-    - ERLANG_NODE=ejabberd
-    - XMPP_DOMAIN=xmpp.grimod.fr
-    - EJABBERD_ADMINS=admin@grimod.fr
-    - EJABBERD_USERS=admin@grimod.fr:blooop
-  networks:
-    - proxy
+services:
+  ejabberd:
+    image: rroemhild/ejabberd
+    container_name: ejabberd
+    ports:
+      - 5222
+      - 5269
+      - 5280
+    environment:
+      - ERLANG_NODE=ejabberd
+      - XMPP_DOMAIN=xmpp.grimod.fr
+      - EJABBERD_ADMINS=admin@grimod.fr
+      - EJABBERD_USERS=admin@grimod.fr:bloooop
 networks:
   proxy:
     external: true
