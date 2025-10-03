@@ -1,0 +1,31 @@
+version: '2'
+services:
+  plex:
+    container_name: plex
+    image: plexinc/pms-docker
+    restart: unless-stopped
+    networks:
+      - proxy
+    ports:
+      - "32400:32400"
+    environment:
+      - TZ=Europe/Paris
+      - PLEX_CLAIM=claim-vyFzDxy1Q461HuK_K3fW
+      - ADVERTISE_IP=https://plex.grimod.fr
+    hostname: server
+    volumes:
+      - /media/plex/database:/config
+      - /media/plex/transcode/temp:/transcode
+      - /media/plex/media:/data
+      - /home/debian/Musics:/Musics
+
+      # adding fonts to plex, otherwise subtitles
+      # are sometimes incorrectly spaced
+      - /usr/share/fonts:/usr/share/fonts:ro
+      - /usr/share/fontconfig:/usr/share/fontconfig:ro
+      - /var/cache/fontconfig:/var/cache/fontconfig:ro
+      - /etc/fonts:/etc/fonts:ro
+
+networks:
+  proxy:
+    external: true
