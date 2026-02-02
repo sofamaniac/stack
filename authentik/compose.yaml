@@ -41,6 +41,7 @@ services:
     - ./custom-templates:/templates
     networks:
     - proxy
+    - default
   worker:
     command: worker
     depends_on:
