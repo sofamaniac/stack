@@ -55,7 +55,7 @@ services:
       - "9443"
 
     env_file:
-      - stack.env
+      - .env
   worker:
     image: ${AUTHENTIK_IMAGE:-ghcr.io/goauthentik/server}:${AUTHENTIK_TAG:-2023.5.1}
     restart: unless-stopped
