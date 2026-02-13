@@ -18,6 +18,8 @@ services:
     restart: unless-stopped
     volumes:
     - database:/var/lib/postgresql/data
+    networks:
+      - default
   server:
     command: server
     depends_on:
@@ -58,6 +60,8 @@ services:
     image: ${AUTHENTIK_IMAGE:-ghcr.io/goauthentik/server}:${AUTHENTIK_TAG:-2025.12.2}
     restart: unless-stopped
     user: root
+    networks:
+      - default
     volumes:
     - /var/run/docker.sock:/var/run/docker.sock
     - ./data:/data
