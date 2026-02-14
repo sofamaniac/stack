@@ -1,8 +1,7 @@
-version: '2'
 services:
   plex:
     container_name: plex
-    image: plexinc/pms-docker
+    image: plexinc/pms-docker:1.43.0.10492-121068a07
     restart: unless-stopped
     networks:
       - proxy
