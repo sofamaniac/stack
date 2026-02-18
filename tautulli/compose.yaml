@@ -1,0 +1,24 @@
+services:
+  tautulli:
+    image: ghcr.io/tautulli/tautulli
+    container_name: tautulli
+    restart: unless-stopped
+    volumes:
+      - config:/config
+      - /home/debian/PlexAniSync/PlexAniSync-master:/PlexAniSync
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Europe/Paris
+    expose:
+      - "8181"
+    networks:
+      - proxy
+
+volumes:
+  config:
+    driver: local
+
+networks:
+  proxy:
+    external: true
