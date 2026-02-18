@@ -1,43 +1,25 @@
----
-version: "3.7"
 services:
-  mealie-frontend:
-    image: hkotel/mealie:frontend-nightly
-    container_name: mealie-frontend
-    environment:
-    # Set Frontend ENV Variables Here
-      - API_URL=http://mealie-api:9000 # 
+  mealie:
+    image: ghcr.io/mealie-recipes/mealie:v3.11.0 # 
+    container_name: mealie
     restart: always
     expose:
-      - "3000"
-
-    volumes:
-      - mealie-data:/app/data/ # 
-    networks:
-      - proxy
-      - default
-
-
-  mealie-api:
-    image: hkotel/mealie:api-nightly
-    container_name: mealie-api
+      - 9000
     deploy:
       resources:
         limits:
-          memory: 500M # 
+          memory: 1000M # 
+    networks:
+      - proxy
     volumes:
       - mealie-data:/app/data/
     environment:
-    # Set Backend ENV Variables Here
-      - ALLOW_SIGNUP=false
-      - PUID=1000
-      - PGID=1000
-      - TZ=Europe/Paris
-      - MAX_WORKERS=1
-      - WEB_CONCURRENCY=1
-      - BASE_URL=https://recipes.grimod.fr
-
-    restart: always
+      # Set Backend ENV Variables Here
+      ALLOW_SIGNUP: "false"
+      PUID: 1000
+      PGID: 1000
+      TZ: Europe/Paris
+      BASE_URL: https://recipes.grimod.fr
 
 volumes:
   mealie-data:
