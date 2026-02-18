@@ -1,0 +1,28 @@
+services:
+  radarr:
+    image: lscr.io/linuxserver/radarr:latest
+    container_name: radarr
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Europe/Paris
+    volumes:
+      - config:/config
+      - /media/plex/media/data/movies:/movies
+      # - /home/debian/feralhosting/:/downloads
+      - type: bind
+        source: /home/debian/feralhosting/
+        target: /downloads/
+    networks:
+      - proxy
+    expose:
+      - "19665"  # non default exposed port
+    restart: unless-stopped
+
+networks:
+  proxy:
+    external: true
+
+volumes:
+  config:
+    driver: local
