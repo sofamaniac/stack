@@ -23,7 +23,6 @@ services:
 
 volumes:
   mealie-data:
-    driver: local
 
 networks:
   proxy:
