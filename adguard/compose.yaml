@@ -9,4 +9,4 @@ services:
       - confdir:/opt/adguardhome/conf
 volumes:
   workdir:
-  confidir:
+  confdir:
