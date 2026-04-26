@@ -3,8 +3,8 @@ services:
     image: louislam/uptime-kuma:2
     container_name: uptime-kuma
     restart: always
-    # expose:
-    #   - 3001
+    ports:
+      - 3001:3001
     volumes:
       - data:/app/data  # Configuring persistent storage
     environment:
@@ -21,25 +21,6 @@ services:
       options:
         max-size: "10m"
         max-file: "3"
-    depends_on:
-      - tailscale
-    network_mode: service:tailscale
-  tailscale:
-    image: tailscale/tailscale:latest
-    hostname: janus-uptime-kuma
-    env_file: .env
-    environment:
-      - TS_EXTRA_ARGS=--advertise-tags=tag:container
-      - TS_STATE_DIR=/var/lib/tailscale
-      - TS_USERSPACE=false
-    volumes:
-      - ./tailscale-nginx/state:/var/lib/tailscale
-    devices:
-      - /dev/net/tun:/dev/net/tun
-    cap_add:
-      - net_admin
-      - net_raw
-    restart: unless-stopped
 
 volumes:
   data:
