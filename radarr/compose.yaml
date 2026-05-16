@@ -13,6 +13,9 @@ services:
       - type: bind
         source: /home/debian/feralhosting/
         target: /downloads/
+      - type: bind
+        source: /home/debian/feralhosting_deluge/
+        target: /deluge/
     networks:
       - proxy
     expose:
