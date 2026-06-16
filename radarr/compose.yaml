@@ -16,6 +16,9 @@ services:
       - type: bind
         source: /home/debian/feralhosting_deluge/
         target: /deluge/
+      - type: bind
+        source: /home/debian/feralhosting_usenet/
+        target: /usenet/
     networks:
       - proxy
     expose:
